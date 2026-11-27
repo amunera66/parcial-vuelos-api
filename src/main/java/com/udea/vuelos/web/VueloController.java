@@ -31,7 +31,7 @@ import static org.springframework.hateoas.server.mvc.WebMvcLinkBuilder.methodOn;
 
 @RestController
 @RequestMapping("/api/vuelos")
-@Tag(name = "Vuelos", description = "Programación de vuelos del Aeropuerto José María Córdova (MDE)")
+@Tag(name = "Vuelos", description = "Programación de vuelos del Aeropuerto Internacional María José Córdova (MJC)")
 public class VueloController {
 
     private final VueloService servicio;
@@ -53,8 +53,8 @@ public class VueloController {
             @Parameter(in = ParameterIn.HEADER, name = ApiVersion.HEADER, required = true, description = ApiVersion.DESCRIPCION,
                     schema = @Schema(type = "string", allowableValues = {"1", "2"}, defaultValue = "1"))
             @RequestHeader(name = ApiVersion.HEADER, required = false) String version,
-            @Parameter(description = "Número de vuelo, ej. AV8402") @RequestParam(required = false) String numeroVuelo,
-            @Parameter(description = "Nombre o código IATA de la aerolínea, ej. Avianca o AV") @RequestParam(required = false) String aerolinea,
+            @Parameter(description = "Número de vuelo, ej. TO1234") @RequestParam(required = false) String numeroVuelo,
+            @Parameter(description = "Nombre o código IATA de la aerolínea, ej. Transoriente o TO") @RequestParam(required = false) String aerolinea,
             @ParameterObject @PageableDefault(size = 10, sort = "fechaHoraSalida") Pageable pageable) {
 
         int v = ApiVersion.resolver(version);

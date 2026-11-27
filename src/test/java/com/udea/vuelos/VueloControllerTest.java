@@ -25,10 +25,10 @@ class VueloControllerTest {
 
     @Test
     void getVuelosVersion1DevuelveCodigoDeAerolineaYLinks() throws Exception {
-        mvc.perform(get("/api/vuelos").param("numeroVuelo", "av8402").header(V, "1"))
+        mvc.perform(get("/api/vuelos").param("numeroVuelo", "to1234").header(V, "1"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$._embedded.vuelos", hasSize(1)))
-                .andExpect(jsonPath("$._embedded.vuelos[0].aerolinea").value("AV"))
+                .andExpect(jsonPath("$._embedded.vuelos[0].aerolinea").value("TO"))
                 .andExpect(jsonPath("$._embedded.vuelos[0].duracionMinutos").doesNotExist())
                 .andExpect(jsonPath("$._embedded.vuelos[0]._links.self.href").exists())
                 .andExpect(jsonPath("$._embedded.vuelos[0]._links.aerolinea.href").exists())
@@ -38,11 +38,20 @@ class VueloControllerTest {
 
     @Test
     void getVuelosVersion2AgregaDuracionYAerolineaAnidada() throws Exception {
-        mvc.perform(get("/api/vuelos").param("aerolinea", "latam").header(V, "2"))
+        mvc.perform(get("/api/vuelos").param("aerolinea", "Rapido Ochoa").header(V, "2"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$._embedded.vuelos", hasSize(2)))
-                .andExpect(jsonPath("$._embedded.vuelos[0].aerolinea.nombre").value("LATAM"))
+                .andExpect(jsonPath("$._embedded.vuelos", hasSize(3)))
+                .andExpect(jsonPath("$._embedded.vuelos[0].aerolinea.nombre").value("Rápido Ochoa"))
+                .andExpect(jsonPath("$._embedded.vuelos[0].aerolinea.codigoIata").value("RO"))
                 .andExpect(jsonPath("$._embedded.vuelos[0].duracionMinutos").isNumber());
+    }
+
+    @Test
+    void getVuelosPorCodigoDeAerolineaSinDistinguirMayusculas() throws Exception {
+        mvc.perform(get("/api/vuelos").param("aerolinea", "fb").header(V, "1"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$._embedded.vuelos", hasSize(3)))
+                .andExpect(jsonPath("$._embedded.vuelos[*].aerolinea", everyItem(is("FB"))));
     }
 
     @Test
@@ -59,13 +68,13 @@ class VueloControllerTest {
     void postVueloValidoDevuelve201ConLocation() throws Exception {
         LocalDateTime salida = LocalDateTime.now().plusDays(20).withNano(0);
         String cuerpo = """
-                {"numeroVuelo":"AV9310","aerolineaId":1,"origen":"MDE","destino":"BOG",
+                {"numeroVuelo":"TO9310","aerolineaId":1,"origen":"MJC","destino":"CRT",
                  "fechaHoraSalida":"%s","fechaHoraLlegada":"%s","terminal":"T1","puertaEmbarque":"A5"}
                 """.formatted(salida, salida.plusMinutes(65));
         mvc.perform(post("/api/vuelos").header(V, "2").contentType(MediaType.APPLICATION_JSON).content(cuerpo))
                 .andExpect(status().isCreated())
                 .andExpect(header().string("Location", containsString("/api/vuelos/")))
-                .andExpect(jsonPath("$.numeroVuelo").value("AV9310"))
+                .andExpect(jsonPath("$.numeroVuelo").value("TO9310"))
                 .andExpect(jsonPath("$.estado").value("PROGRAMADO"))
                 .andExpect(jsonPath("$.duracionMinutos").value(65))
                 .andExpect(jsonPath("$._links.self.href").exists());
@@ -74,7 +83,7 @@ class VueloControllerTest {
     @Test
     void postVueloInvalidoDevuelve400() throws Exception {
         String cuerpo = """
-                {"numeroVuelo":"","aerolineaId":1,"origen":"MDE","destino":"MDE",
+                {"numeroVuelo":"","aerolineaId":1,"origen":"MJC","destino":"MJC",
                  "fechaHoraSalida":"2026-12-20T10:00:00","fechaHoraLlegada":"2026-12-20T09:00:00",
                  "terminal":"T1","puertaEmbarque":"A5"}
                 """;

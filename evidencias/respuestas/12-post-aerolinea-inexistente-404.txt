@@ -1,13 +1,13 @@
 ### 12 - post-aerolinea-inexistente-404
 ### POST http://localhost:8080/api/vuelos
 ### X-API-VERSION: 1
-### Cuerpo: {"numeroVuelo":"ZZ100","aerolineaId":999,"origen":"MDE","destino":"BOG","fechaHoraSalida":"2026-12-27T10:44:00","fechaHoraLlegada":"2026-12-27T11:49:00","terminal":"T1","puertaEmbarque":"A1"}
+### Cuerpo: {"numeroVuelo":"ZZ100","aerolineaId":999,"origen":"MJC","destino":"CRT","fechaHoraSalida":"2026-12-27T11:27:54","fechaHoraLlegada":"2026-12-27T12:22:54","terminal":"T1","puertaEmbarque":"A1"}
 
 HTTP/1.1 404 
 Content-Type: application/json
 Transfer-Encoding: chunked
-Date: Fri, 27 Nov 2026 15:44:04 GMT
+Date: Fri, 27 Nov 2026 16:27:55 GMT
 
-{"timestamp":"2026-11-27T10:44:04.886954071","status":404,"error":"Not Found","mensaje":"No existe la aerolínea con id 999","path":"/api/vuelos"}
+{"timestamp":"2026-11-27T11:27:55.883059785","status":404,"error":"Not Found","mensaje":"No existe la aerolínea con id 999","path":"/api/vuelos"}
 
-### HTTP 404  (tiempo: 0.017448 s)
+### HTTP 404  (tiempo: 0.013550 s)

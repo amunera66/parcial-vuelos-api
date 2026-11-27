@@ -1,13 +1,13 @@
 ### 10 - post-vuelo-duplicado-409
 ### POST http://localhost:8080/api/vuelos
 ### X-API-VERSION: 2
-### Cuerpo: {"numeroVuelo":"AV9310","aerolineaId":1,"origen":"MDE","destino":"BOG","fechaHoraSalida":"2026-12-27T10:44:00","fechaHoraLlegada":"2026-12-27T11:49:00","terminal":"T1","puertaEmbarque":"A5","estado":"PROGRAMADO"}
+### Cuerpo: {"numeroVuelo":"TO9310","aerolineaId":1,"origen":"MJC","destino":"CRT","fechaHoraSalida":"2026-12-27T11:27:54","fechaHoraLlegada":"2026-12-27T12:22:54","terminal":"T1","puertaEmbarque":"A5","estado":"PROGRAMADO"}
 
 HTTP/1.1 409 
 Content-Type: application/json
 Transfer-Encoding: chunked
-Date: Fri, 27 Nov 2026 15:44:04 GMT
+Date: Fri, 27 Nov 2026 16:27:55 GMT
 
-{"timestamp":"2026-11-27T10:44:04.740187592","status":409,"error":"Conflict","mensaje":"Ya existe el vuelo AV9310 con salida 2026-12-27T10:44","path":"/api/vuelos"}
+{"timestamp":"2026-11-27T11:27:55.767072689","status":409,"error":"Conflict","mensaje":"Ya existe el vuelo TO9310 con salida 2026-12-27T11:27:54","path":"/api/vuelos"}
 
-### HTTP 409  (tiempo: 0.041783 s)
+### HTTP 409  (tiempo: 0.017485 s)

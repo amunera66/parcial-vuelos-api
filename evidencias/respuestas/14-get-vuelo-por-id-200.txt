@@ -5,8 +5,8 @@
 HTTP/1.1 200 
 Content-Type: application/hal+json
 Transfer-Encoding: chunked
-Date: Fri, 27 Nov 2026 15:44:05 GMT
+Date: Fri, 27 Nov 2026 16:27:56 GMT
 
-{"id":1,"numeroVuelo":"AV8402","aerolinea":{"id":1,"codigoIata":"AV","nombre":"Avianca","pais":"Colombia"},"origen":"MDE","destino":"BOG","fechaHoraSalida":"2026-11-27T06:00:00","fechaHoraLlegada":"2026-11-27T07:05:00","duracionMinutos":65,"terminal":"T1","puertaEmbarque":"A3","estado":"ATERRIZADO","fechaCreacion":"2026-11-27T10:42:58.135632","_links":{"self":{"href":"http://localhost:8080/api/vuelos/1"},"aerolinea":{"href":"http://localhost:8080/api/aerolineas/1"},"vuelos":{"href":"http://localhost:8080/api/vuelos"}}}
+{"id":1,"numeroVuelo":"TO1234","aerolinea":{"id":1,"codigoIata":"TO","nombre":"Transoriente","pais":"Colombia"},"origen":"MJC","destino":"CRT","fechaHoraSalida":"2026-11-27T06:00:00","fechaHoraLlegada":"2026-11-27T06:55:00","duracionMinutos":55,"terminal":"T1","puertaEmbarque":"A1","estado":"ATERRIZADO","fechaCreacion":"2026-11-27T11:26:40.151115","_links":{"self":{"href":"http://localhost:8080/api/vuelos/1"},"aerolinea":{"href":"http://localhost:8080/api/aerolineas/1"},"vuelos":{"href":"http://localhost:8080/api/vuelos"}}}
 
-### HTTP 200  (tiempo: 0.027939 s)
+### HTTP 200  (tiempo: 0.023059 s)

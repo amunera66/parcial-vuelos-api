@@ -1,0 +1,356 @@
+:root {
+  --fondo: #0b1626;
+  --panel: #12233a;
+  --panel-claro: #1a3050;
+  --borde: #26446b;
+  --texto: #e8eef7;
+  --tenue: #93a7c1;
+  --acento: #ffd166;
+  --azul: #4ea8ff;
+  --verde: #3ccf91;
+  --rojo: #ff5d6c;
+  --ambar: #ffb547;
+  --morado: #b48cff;
+  --turquesa: #3fd0d4;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  color: var(--texto);
+  background: var(--fondo);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px 80px;
+}
+
+/* --- Encabezado --- */
+.encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  border-bottom: 2px solid var(--acento);
+  margin-bottom: 20px;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.marca h1 {
+  margin: 0;
+  font-size: 1.45rem;
+  letter-spacing: 0.01em;
+}
+
+.marca p {
+  margin: 2px 0 0;
+  color: var(--tenue);
+  font-size: 0.9rem;
+}
+
+.controles-globales {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+nav {
+  display: flex;
+  gap: 4px;
+  background: var(--panel);
+  padding: 4px;
+  border-radius: 10px;
+}
+
+nav a {
+  color: var(--tenue);
+  text-decoration: none;
+  padding: 8px 14px;
+  border-radius: 7px;
+  font-weight: 600;
+}
+
+nav a.activo {
+  background: var(--acento);
+  color: #1b1b1b;
+}
+
+.selector-version {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--tenue);
+  font-weight: 600;
+}
+
+/* --- Paneles --- */
+.tablero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.panel h2 {
+  margin: 0 0 14px;
+  font-size: 1.1rem;
+  color: var(--acento);
+}
+
+/* --- Controles --- */
+input,
+select,
+button {
+  font: inherit;
+  color: var(--texto);
+  background: var(--panel-claro);
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+input:focus,
+select:focus,
+button:focus-visible {
+  outline: 2px solid var(--azul);
+  outline-offset: 1px;
+}
+
+input[type='datetime-local'] {
+  color-scheme: dark;
+}
+
+button {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+button.primario {
+  background: var(--acento);
+  border-color: var(--acento);
+  color: #1b1b1b;
+}
+
+.busqueda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.busqueda input {
+  flex: 1;
+  min-width: 180px;
+}
+
+/* --- Tabla tipo tablero de aeropuerto --- */
+.tabla-contenedor {
+  overflow-x: auto;
+  transition: opacity 0.15s;
+}
+
+.tabla-contenedor.cargando {
+  opacity: 0.5;
+}
+
+.tabla-vuelos {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.tabla-vuelos th {
+  text-align: left;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--acento);
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--borde);
+  white-space: nowrap;
+}
+
+.tabla-vuelos td {
+  padding: 10px 8px;
+  border-bottom: 1px solid rgba(38, 68, 107, 0.5);
+  white-space: nowrap;
+}
+
+.tabla-vuelos tbody tr:nth-child(odd) {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.tabla-vuelos .numero {
+  font-family: 'Consolas', 'Courier New', monospace;
+  font-weight: 700;
+  color: var(--acento);
+  letter-spacing: 0.05em;
+}
+
+.tabla-vuelos .hora {
+  font-variant-numeric: tabular-nums;
+}
+
+.codigo {
+  font-family: 'Consolas', monospace;
+  font-size: 0.75rem;
+  color: var(--tenue);
+  border: 1px solid var(--borde);
+  border-radius: 4px;
+  padding: 0 4px;
+  margin-left: 4px;
+}
+
+.vacio {
+  text-align: center;
+  color: var(--tenue);
+  padding: 30px !important;
+}
+
+/* --- Etiquetas de estado --- */
+.estado {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border: 1px solid currentColor;
+}
+
+.estado.programado { color: var(--tenue); }
+.estado.en-horario { color: var(--verde); }
+.estado.retrasado { color: var(--ambar); }
+.estado.abordando { color: var(--azul); animation: parpadeo 1.6s ease-in-out infinite; }
+.estado.despegado { color: var(--morado); }
+.estado.aterrizado { color: var(--turquesa); }
+.estado.cancelado { color: #fff; background: var(--rojo); border-color: var(--rojo); }
+
+@keyframes parpadeo {
+  50% { opacity: 0.45; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .estado.abordando { animation: none; }
+}
+
+/* --- Paginación --- */
+.paginacion {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.paginacion .botones,
+.paginacion .info,
+.paginacion label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.paginacion .info {
+  color: var(--tenue);
+  gap: 16px;
+}
+
+.pagina-actual {
+  padding: 0 8px;
+  font-weight: 600;
+}
+
+/* --- Formularios --- */
+.formulario .campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.formulario label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.85rem;
+  color: var(--tenue);
+}
+
+.formulario button.primario {
+  min-width: 220px;
+}
+
+.mensaje {
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.mensaje.exito {
+  background: rgba(60, 207, 145, 0.15);
+  border: 1px solid var(--verde);
+}
+
+.mensaje.error {
+  background: rgba(255, 93, 108, 0.15);
+  border: 1px solid var(--rojo);
+}
+
+/* --- Indicador de la última respuesta HTTP --- */
+.indicador-http {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  max-width: calc(100vw - 32px);
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #07101c;
+  border: 1px solid var(--borde);
+  font-size: 0.82rem;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+}
+
+.indicador-http .ruta {
+  color: var(--tenue);
+  font-family: 'Consolas', monospace;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 420px;
+}
+
+.indicador-http.ok strong { color: var(--verde); }
+.indicador-http.cliente strong { color: var(--ambar); }
+.indicador-http.error strong { color: var(--rojo); }

@@ -7,3 +7,5 @@ logs/
 .vscode/
 .DS_Store
 HELP.md
+frontend/node_modules/
+frontend/dist/

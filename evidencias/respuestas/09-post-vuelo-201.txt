@@ -1,14 +1,14 @@
 ### 09 - post-vuelo-201
 ### POST http://localhost:8080/api/vuelos
 ### X-API-VERSION: 2
-### Cuerpo: {"numeroVuelo":"AV9310","aerolineaId":1,"origen":"MDE","destino":"BOG","fechaHoraSalida":"2026-12-27T10:44:00","fechaHoraLlegada":"2026-12-27T11:49:00","terminal":"T1","puertaEmbarque":"A5","estado":"PROGRAMADO"}
+### Cuerpo: {"numeroVuelo":"TO9310","aerolineaId":1,"origen":"MJC","destino":"CRT","fechaHoraSalida":"2026-12-27T11:27:54","fechaHoraLlegada":"2026-12-27T12:22:54","terminal":"T1","puertaEmbarque":"A5","estado":"PROGRAMADO"}
 
 HTTP/1.1 201 
-Location: http://localhost:8080/api/vuelos/9
+Location: http://localhost:8080/api/vuelos/12
 Content-Type: application/hal+json
 Transfer-Encoding: chunked
-Date: Fri, 27 Nov 2026 15:44:04 GMT
+Date: Fri, 27 Nov 2026 16:27:55 GMT
 
-{"id":9,"numeroVuelo":"AV9310","aerolinea":{"id":1,"codigoIata":"AV","nombre":"Avianca","pais":"Colombia"},"origen":"MDE","destino":"BOG","fechaHoraSalida":"2026-12-27T10:44:00","fechaHoraLlegada":"2026-12-27T11:49:00","duracionMinutos":65,"terminal":"T1","puertaEmbarque":"A5","estado":"PROGRAMADO","fechaCreacion":"2026-11-27T10:44:04.571791246","_links":{"self":{"href":"http://localhost:8080/api/vuelos/9"},"aerolinea":{"href":"http://localhost:8080/api/aerolineas/1"},"vuelos":{"href":"http://localhost:8080/api/vuelos"}}}
+{"id":12,"numeroVuelo":"TO9310","aerolinea":{"id":1,"codigoIata":"TO","nombre":"Transoriente","pais":"Colombia"},"origen":"MJC","destino":"CRT","fechaHoraSalida":"2026-12-27T11:27:54","fechaHoraLlegada":"2026-12-27T12:22:54","duracionMinutos":55,"terminal":"T1","puertaEmbarque":"A5","estado":"PROGRAMADO","fechaCreacion":"2026-11-27T11:27:55.67828174","_links":{"self":{"href":"http://localhost:8080/api/vuelos/12"},"aerolinea":{"href":"http://localhost:8080/api/aerolineas/1"},"vuelos":{"href":"http://localhost:8080/api/vuelos"}}}
 
-### HTTP 201  (tiempo: 0.282198 s)
+### HTTP 201  (tiempo: 0.051645 s)

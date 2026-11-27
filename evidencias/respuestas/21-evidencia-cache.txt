@@ -1,35 +1,39 @@
 ### Claves en Redis (docker compose exec redis redis-cli KEYS *)
+vuelos-api::vuelos::num=null:aer=Transoriente:p0:s5:fechaHoraSalida: ASC
 vuelos-api::aerolinea::1
-vuelos-api::vuelo::1
-vuelos-api::vuelos::num=null:aer=LATAM:p0:s5:fechaHoraSalida: ASC
 vuelos-api::aerolineas::p0:s2:id: ASC
+vuelos-api::vuelo::1
 
 ### TTL de la consulta cacheada (segundos)
 59
 
 ### Logs "Consultando BD" de la API (cada linea = una consulta que NO vino de cache)
-2026-11-27T10:43:51.750-05:00  INFO 1 --- [vuelos-api] [io-8080-exec-10] com.udea.vuelos.service.VueloService     : Consultando BD (vuelos) numeroVuelo=AV8402 aerolinea=null pagina=0 tamano=10 orden=fechaHoraSalida: ASC
-2026-11-27T10:44:03.290-05:00  INFO 1 --- [vuelos-api] [nio-8080-exec-2] com.udea.vuelos.service.VueloService     : Consultando BD (vuelos) numeroVuelo=AV8402 aerolinea=null pagina=0 tamano=10 orden=fechaHoraSalida: ASC
-2026-11-27T10:44:03.453-05:00  INFO 1 --- [vuelos-api] [nio-8080-exec-4] com.udea.vuelos.service.VueloService     : Consultando BD (vuelos) numeroVuelo=null aerolinea=avianca pagina=0 tamano=10 orden=fechaHoraSalida: ASC
-2026-11-27T10:44:03.803-05:00  INFO 1 --- [vuelos-api] [nio-8080-exec-6] com.udea.vuelos.service.VueloService     : Consultando BD (vuelos) numeroVuelo=null aerolinea=P5 pagina=0 tamano=10 orden=fechaHoraSalida: ASC
-2026-11-27T10:44:03.940-05:00  INFO 1 --- [vuelos-api] [nio-8080-exec-8] com.udea.vuelos.service.VueloService     : Consultando BD (vuelos) numeroVuelo=null aerolinea=null pagina=0 tamano=2 orden=fechaHoraSalida: ASC
-2026-11-27T10:44:04.054-05:00  INFO 1 --- [vuelos-api] [nio-8080-exec-1] com.udea.vuelos.service.VueloService     : Consultando BD (vuelos) numeroVuelo=LA4251 aerolinea=null pagina=0 tamano=10 orden=fechaHoraSalida: ASC
-2026-11-27T10:44:04.965-05:00  INFO 1 --- [vuelos-api] [nio-8080-exec-3] com.udea.vuelos.service.VueloService     : Consultando BD (vuelo) id=99999
-2026-11-27T10:44:05.091-05:00  INFO 1 --- [vuelos-api] [nio-8080-exec-5] com.udea.vuelos.service.VueloService     : Consultando BD (vuelo) id=1
-2026-11-27T10:44:05.201-05:00  INFO 1 --- [vuelos-api] [nio-8080-exec-7] c.udea.vuelos.service.AerolineaService   : Consultando BD (aerolineas) pagina=0 tamano=2 orden=id: ASC
-2026-11-27T10:44:05.352-05:00  INFO 1 --- [vuelos-api] [nio-8080-exec-9] c.udea.vuelos.service.AerolineaService   : Consultando BD (aerolinea) id=1
-2026-11-27T10:44:05.587-05:00  INFO 1 --- [vuelos-api] [nio-8080-exec-3] com.udea.vuelos.service.VueloService     : Consultando BD (vuelos) numeroVuelo=null aerolinea=LATAM pagina=0 tamano=5 orden=fechaHoraSalida: ASC
+2026-11-27T11:27:41.115-05:00  INFO 1 --- [vuelos-api] [nio-8080-exec-4] com.udea.vuelos.service.VueloService     : Consultando BD (vuelo) id=99999
+2026-11-27T11:27:41.185-05:00  INFO 1 --- [vuelos-api] [nio-8080-exec-6] com.udea.vuelos.service.VueloService     : Consultando BD (vuelo) id=1
+2026-11-27T11:27:41.270-05:00  INFO 1 --- [vuelos-api] [nio-8080-exec-8] c.udea.vuelos.service.AerolineaService   : Consultando BD (aerolineas) pagina=0 tamano=2 orden=id: ASC
+2026-11-27T11:27:41.345-05:00  INFO 1 --- [vuelos-api] [io-8080-exec-10] c.udea.vuelos.service.AerolineaService   : Consultando BD (aerolinea) id=1
+2026-11-27T11:27:41.478-05:00  INFO 1 --- [vuelos-api] [nio-8080-exec-4] com.udea.vuelos.service.VueloService     : Consultando BD (vuelos) numeroVuelo=null aerolinea=Transoriente pagina=0 tamano=5 orden=fechaHoraSalida: ASC
+2026-11-27T11:27:54.884-05:00  INFO 1 --- [vuelos-api] [nio-8080-exec-1] com.udea.vuelos.service.VueloService     : Consultando BD (vuelos) numeroVuelo=TO1234 aerolinea=null pagina=0 tamano=10 orden=fechaHoraSalida: ASC
+2026-11-27T11:27:54.978-05:00  INFO 1 --- [vuelos-api] [nio-8080-exec-3] com.udea.vuelos.service.VueloService     : Consultando BD (vuelos) numeroVuelo=null aerolinea=Rapido Ochoa pagina=0 tamano=10 orden=fechaHoraSalida: ASC
+2026-11-27T11:27:55.082-05:00  INFO 1 --- [vuelos-api] [nio-8080-exec-5] com.udea.vuelos.service.VueloService     : Consultando BD (vuelos) numeroVuelo=null aerolinea=FB pagina=0 tamano=10 orden=fechaHoraSalida: ASC
+2026-11-27T11:27:55.182-05:00  INFO 1 --- [vuelos-api] [nio-8080-exec-7] com.udea.vuelos.service.VueloService     : Consultando BD (vuelos) numeroVuelo=null aerolinea=null pagina=0 tamano=2 orden=fechaHoraSalida: ASC
+2026-11-27T11:27:55.303-05:00  INFO 1 --- [vuelos-api] [nio-8080-exec-9] com.udea.vuelos.service.VueloService     : Consultando BD (vuelos) numeroVuelo=RO0457 aerolinea=null pagina=0 tamano=10 orden=fechaHoraSalida: ASC
+2026-11-27T11:27:55.952-05:00  INFO 1 --- [vuelos-api] [nio-8080-exec-2] com.udea.vuelos.service.VueloService     : Consultando BD (vuelo) id=99999
+2026-11-27T11:27:56.015-05:00  INFO 1 --- [vuelos-api] [nio-8080-exec-4] com.udea.vuelos.service.VueloService     : Consultando BD (vuelo) id=1
+2026-11-27T11:27:56.095-05:00  INFO 1 --- [vuelos-api] [nio-8080-exec-6] c.udea.vuelos.service.AerolineaService   : Consultando BD (aerolineas) pagina=0 tamano=2 orden=id: ASC
+2026-11-27T11:27:56.186-05:00  INFO 1 --- [vuelos-api] [nio-8080-exec-8] c.udea.vuelos.service.AerolineaService   : Consultando BD (aerolinea) id=1
+2026-11-27T11:27:56.459-05:00  INFO 1 --- [vuelos-api] [nio-8080-exec-2] com.udea.vuelos.service.VueloService     : Consultando BD (vuelos) numeroVuelo=null aerolinea=Transoriente pagina=0 tamano=5 orden=fechaHoraSalida: ASC
 
 ### Metricas de cache (actuator/prometheus)
 cache_gets_total{application="vuelos-api",cache="aerolinea",cache_manager="cacheManager",name="aerolinea",result="hit"} 0.0
-cache_gets_total{application="vuelos-api",cache="aerolinea",cache_manager="cacheManager",name="aerolinea",result="miss"} 1.0
+cache_gets_total{application="vuelos-api",cache="aerolinea",cache_manager="cacheManager",name="aerolinea",result="miss"} 3.0
 cache_gets_total{application="vuelos-api",cache="aerolinea",cache_manager="cacheManager",name="aerolinea",result="pending"} 0.0
 cache_gets_total{application="vuelos-api",cache="aerolineas",cache_manager="cacheManager",name="aerolineas",result="hit"} 0.0
-cache_gets_total{application="vuelos-api",cache="aerolineas",cache_manager="cacheManager",name="aerolineas",result="miss"} 1.0
+cache_gets_total{application="vuelos-api",cache="aerolineas",cache_manager="cacheManager",name="aerolineas",result="miss"} 3.0
 cache_gets_total{application="vuelos-api",cache="aerolineas",cache_manager="cacheManager",name="aerolineas",result="pending"} 0.0
 cache_gets_total{application="vuelos-api",cache="vuelo",cache_manager="cacheManager",name="vuelo",result="hit"} 0.0
-cache_gets_total{application="vuelos-api",cache="vuelo",cache_manager="cacheManager",name="vuelo",result="miss"} 2.0
+cache_gets_total{application="vuelos-api",cache="vuelo",cache_manager="cacheManager",name="vuelo",result="miss"} 6.0
 cache_gets_total{application="vuelos-api",cache="vuelo",cache_manager="cacheManager",name="vuelo",result="pending"} 0.0
-cache_gets_total{application="vuelos-api",cache="vuelos",cache_manager="cacheManager",name="vuelos",result="hit"} 3.0
-cache_gets_total{application="vuelos-api",cache="vuelos",cache_manager="cacheManager",name="vuelos",result="miss"} 7.0
+cache_gets_total{application="vuelos-api",cache="vuelos",cache_manager="cacheManager",name="vuelos",result="hit"} 9.0
+cache_gets_total{application="vuelos-api",cache="vuelos",cache_manager="cacheManager",name="vuelos",result="miss"} 18.0
 cache_gets_total{application="vuelos-api",cache="vuelos",cache_manager="cacheManager",name="vuelos",result="pending"} 0.0

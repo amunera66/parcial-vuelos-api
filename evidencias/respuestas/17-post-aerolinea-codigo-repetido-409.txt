@@ -1,13 +1,13 @@
 ### 17 - post-aerolinea-codigo-repetido-409
 ### POST http://localhost:8080/api/aerolineas
 ### X-API-VERSION: 1
-### Cuerpo: {"codigoIata":"AV","nombre":"Avianca Duplicada","pais":"Colombia"}
+### Cuerpo: {"codigoIata":"TO","nombre":"Transoriente Duplicada","pais":"Colombia"}
 
 HTTP/1.1 409 
 Content-Type: application/json
 Transfer-Encoding: chunked
-Date: Fri, 27 Nov 2026 15:44:05 GMT
+Date: Fri, 27 Nov 2026 16:27:56 GMT
 
-{"timestamp":"2026-11-27T10:44:05.493185038","status":409,"error":"Conflict","mensaje":"Ya existe una aerolínea con código IATA AV","path":"/api/aerolineas"}
+{"timestamp":"2026-11-27T11:27:56.274910892","status":409,"error":"Conflict","mensaje":"Ya existe una aerolínea con código IATA TO","path":"/api/aerolineas"}
 
-### HTTP 409  (tiempo: 0.049006 s)
+### HTTP 409  (tiempo: 0.015061 s)

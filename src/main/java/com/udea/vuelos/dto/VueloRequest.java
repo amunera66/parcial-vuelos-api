@@ -8,9 +8,9 @@ import jakarta.validation.constraints.*;
 import java.time.LocalDateTime;
 
 public record VueloRequest(
-        @Schema(example = "AV9310")
+        @Schema(example = "TO9310")
         @NotBlank(message = "numeroVuelo es obligatorio")
-        @Pattern(regexp = "^[A-Za-z0-9]{2}[0-9]{1,4}$", message = "numeroVuelo debe ser código de aerolínea + 1 a 4 dígitos (ej. AV9310)")
+        @Pattern(regexp = "^[A-Za-z0-9]{2}[0-9]{1,4}$", message = "numeroVuelo debe ser código de aerolínea + 1 a 4 dígitos (ej. TO9310)")
         String numeroVuelo,
 
         @Schema(example = "1")
@@ -18,12 +18,12 @@ public record VueloRequest(
         @Positive(message = "aerolineaId debe ser positivo")
         Long aerolineaId,
 
-        @Schema(example = "MDE")
+        @Schema(example = "MJC")
         @NotBlank(message = "origen es obligatorio")
         @Pattern(regexp = "^[A-Za-z]{3}$", message = "origen debe ser un código IATA de 3 letras")
         String origen,
 
-        @Schema(example = "BOG")
+        @Schema(example = "CRT")
         @NotBlank(message = "destino es obligatorio")
         @Pattern(regexp = "^[A-Za-z]{3}$", message = "destino debe ser un código IATA de 3 letras")
         String destino,

@@ -1,12 +1,12 @@
 ### 05 - get-version-1
-### GET http://localhost:8080/api/vuelos?numeroVuelo=LA4251
+### GET http://localhost:8080/api/vuelos?numeroVuelo=RO0457
 ### X-API-VERSION: 1
 
 HTTP/1.1 200 
 Content-Type: application/hal+json
 Transfer-Encoding: chunked
-Date: Fri, 27 Nov 2026 15:44:04 GMT
+Date: Fri, 27 Nov 2026 16:27:55 GMT
 
-{"_embedded":{"vuelos":[{"id":4,"numeroVuelo":"LA4251","aerolinea":"LA","origen":"MDE","destino":"LIM","fechaHoraSalida":"2026-11-27T14:40:00","fechaHoraLlegada":"2026-11-27T17:55:00","terminal":"T1","puertaEmbarque":"B5","estado":"RETRASADO","_links":{"self":{"href":"http://localhost:8080/api/vuelos/4"},"aerolinea":{"href":"http://localhost:8080/api/aerolineas/2"},"vuelos":{"href":"http://localhost:8080/api/vuelos"}}}]},"_links":{"self":{"href":"http://localhost:8080/api/vuelos?numeroVuelo=LA4251&page=0&size=10&sort=fechaHoraSalida,asc"}},"page":{"size":10,"totalElements":1,"totalPages":1,"number":0}}
+{"_embedded":{"vuelos":[{"id":3,"numeroVuelo":"RO0457","aerolinea":"RO","origen":"MJC","destino":"CLD","fechaHoraSalida":"2026-11-27T09:30:00","fechaHoraLlegada":"2026-11-27T09:55:00","terminal":"T1","puertaEmbarque":"B1","estado":"ABORDANDO","_links":{"self":{"href":"http://localhost:8080/api/vuelos/3"},"aerolinea":{"href":"http://localhost:8080/api/aerolineas/2"},"vuelos":{"href":"http://localhost:8080/api/vuelos"}}}]},"_links":{"self":{"href":"http://localhost:8080/api/vuelos?numeroVuelo=RO0457&page=0&size=10&sort=fechaHoraSalida,asc"}},"page":{"size":10,"totalElements":1,"totalPages":1,"number":0}}
 
-### HTTP 200  (tiempo: 0.026861 s)
+### HTTP 200  (tiempo: 0.061302 s)

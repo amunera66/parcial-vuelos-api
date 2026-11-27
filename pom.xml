@@ -12,7 +12,7 @@
     <artifactId>vuelos-api</artifactId>
     <version>1.0.0</version>
     <name>vuelos-api</name>
-    <description>API REST de programación de vuelos - Aeropuerto José María Córdova (MDE)</description>
+    <description>API REST de programación de vuelos - Aeropuerto Internacional María José Córdova (MJC)</description>
 
     <properties>
         <java.version>21</java.version>

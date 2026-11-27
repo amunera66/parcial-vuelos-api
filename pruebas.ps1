@@ -40,18 +40,19 @@ for ($i = 0; $i -lt 30; $i++) {
 # Limpia la cache para que la primera consulta vaya a la BD
 docker compose -f (Join-Path $Raiz 'docker-compose.yml') exec -T redis redis-cli FLUSHALL | Out-Null
 
-$salida = (Get-Date).AddDays(30).ToString('yyyy-MM-ddTHH:mm:00')
-$llegada = (Get-Date).AddDays(30).AddMinutes(65).ToString('yyyy-MM-ddTHH:mm:00')
-$vueloNuevo = "{`"numeroVuelo`":`"AV9310`",`"aerolineaId`":1,`"origen`":`"MDE`",`"destino`":`"BOG`",`"fechaHoraSalida`":`"$salida`",`"fechaHoraLlegada`":`"$llegada`",`"terminal`":`"T1`",`"puertaEmbarque`":`"A5`",`"estado`":`"PROGRAMADO`"}"
-$vueloInvalido = '{"numeroVuelo":"","aerolineaId":1,"origen":"MDE","destino":"MDE","fechaHoraSalida":"2026-12-20T10:00:00","fechaHoraLlegada":"2026-12-20T09:00:00","terminal":"","puertaEmbarque":"A5"}'
-$vueloSinAerolinea = "{`"numeroVuelo`":`"ZZ100`",`"aerolineaId`":999,`"origen`":`"MDE`",`"destino`":`"BOG`",`"fechaHoraSalida`":`"$salida`",`"fechaHoraLlegada`":`"$llegada`",`"terminal`":`"T1`",`"puertaEmbarque`":`"A1`"}"
+$ahora = Get-Date
+$salida = $ahora.AddDays(30).ToString('yyyy-MM-ddTHH:mm:ss')
+$llegada = $ahora.AddDays(30).AddMinutes(55).ToString('yyyy-MM-ddTHH:mm:ss')
+$vueloNuevo = "{`"numeroVuelo`":`"TO9310`",`"aerolineaId`":1,`"origen`":`"MJC`",`"destino`":`"CRT`",`"fechaHoraSalida`":`"$salida`",`"fechaHoraLlegada`":`"$llegada`",`"terminal`":`"T1`",`"puertaEmbarque`":`"A5`",`"estado`":`"PROGRAMADO`"}"
+$vueloInvalido = '{"numeroVuelo":"","aerolineaId":1,"origen":"MJC","destino":"MJC","fechaHoraSalida":"2026-12-20T10:00:00","fechaHoraLlegada":"2026-12-20T09:00:00","terminal":"","puertaEmbarque":"A5"}'
+$vueloSinAerolinea = "{`"numeroVuelo`":`"ZZ100`",`"aerolineaId`":999,`"origen`":`"MJC`",`"destino`":`"CRT`",`"fechaHoraSalida`":`"$salida`",`"fechaHoraLlegada`":`"$llegada`",`"terminal`":`"T1`",`"puertaEmbarque`":`"A1`"}"
 
-Invoke-Caso '01' 'get-por-numero-vuelo'          GET  '/api/vuelos?numeroVuelo=AV8402' '1'
-Invoke-Caso '02' 'get-por-aerolinea-nombre'      GET  '/api/vuelos?aerolinea=avianca' '1'
-Invoke-Caso '03' 'get-por-aerolinea-codigo'      GET  '/api/vuelos?aerolinea=P5' '1'
+Invoke-Caso '01' 'get-por-numero-vuelo'          GET  '/api/vuelos?numeroVuelo=TO1234' '1'
+Invoke-Caso '02' 'get-por-aerolinea-nombre'      GET  '/api/vuelos?aerolinea=Rapido%20Ochoa' '1'
+Invoke-Caso '03' 'get-por-aerolinea-codigo'      GET  '/api/vuelos?aerolinea=FB' '1'
 Invoke-Caso '04' 'get-paginado-page0-size2'      GET  '/api/vuelos?page=0&size=2' '1'
-Invoke-Caso '05' 'get-version-1'                 GET  '/api/vuelos?numeroVuelo=LA4251' '1'
-Invoke-Caso '06' 'get-version-2'                 GET  '/api/vuelos?numeroVuelo=LA4251' '2'
+Invoke-Caso '05' 'get-version-1'                 GET  '/api/vuelos?numeroVuelo=RO0457' '1'
+Invoke-Caso '06' 'get-version-2'                 GET  '/api/vuelos?numeroVuelo=RO0457' '2'
 Invoke-Caso '07' 'get-sin-header-400'            GET  '/api/vuelos' ''
 Invoke-Caso '08' 'get-version-9-400'             GET  '/api/vuelos' '9'
 Invoke-Caso '09' 'post-vuelo-201'                POST '/api/vuelos' '2' $vueloNuevo
@@ -62,10 +63,10 @@ Invoke-Caso '13' 'get-vuelo-id-inexistente-404'  GET  '/api/vuelos/99999' '1'
 Invoke-Caso '14' 'get-vuelo-por-id-200'          GET  '/api/vuelos/1' '2'
 Invoke-Caso '15' 'get-aerolineas-paginado'       GET  '/api/aerolineas?page=0&size=2' '1'
 Invoke-Caso '16' 'get-aerolinea-por-id'          GET  '/api/aerolineas/1' '1'
-Invoke-Caso '17' 'post-aerolinea-codigo-repetido-409' POST '/api/aerolineas' '1' '{"codigoIata":"AV","nombre":"Avianca Duplicada","pais":"Colombia"}'
-Invoke-Caso '18' 'cache-consulta-1-bd'           GET  '/api/vuelos?aerolinea=LATAM&page=0&size=5' '1'
-Invoke-Caso '19' 'cache-consulta-2-redis'        GET  '/api/vuelos?aerolinea=LATAM&page=0&size=5' '1'
-Invoke-Caso '20' 'cache-consulta-3-redis'        GET  '/api/vuelos?aerolinea=LATAM&page=0&size=5' '1'
+Invoke-Caso '17' 'post-aerolinea-codigo-repetido-409' POST '/api/aerolineas' '1' '{"codigoIata":"TO","nombre":"Transoriente Duplicada","pais":"Colombia"}'
+Invoke-Caso '18' 'cache-consulta-1-bd'           GET  '/api/vuelos?aerolinea=Transoriente&page=0&size=5' '1'
+Invoke-Caso '19' 'cache-consulta-2-redis'        GET  '/api/vuelos?aerolinea=Transoriente&page=0&size=5' '1'
+Invoke-Caso '20' 'cache-consulta-3-redis'        GET  '/api/vuelos?aerolinea=Transoriente&page=0&size=5' '1'
 
 $compose = Join-Path $Raiz 'docker-compose.yml'
 $extra = Join-Path $Dir '21-evidencia-cache.txt'
@@ -73,7 +74,7 @@ $lineas = @('### Claves en Redis (docker compose exec redis redis-cli KEYS *)')
 $lineas += (docker compose -f $compose exec -T redis redis-cli KEYS '*')
 $lineas += ''
 $lineas += '### TTL de la consulta cacheada (segundos)'
-$lineas += (docker compose -f $compose exec -T redis redis-cli TTL 'vuelos-api::vuelos::num=null:aer=LATAM:p0:s5:fechaHoraSalida: ASC')
+$lineas += (docker compose -f $compose exec -T redis redis-cli TTL 'vuelos-api::vuelos::num=null:aer=Transoriente:p0:s5:fechaHoraSalida: ASC')
 $lineas += ''
 $lineas += '### Logs "Consultando BD" de la API (cada linea = una consulta que NO vino de cache)'
 $lineas += (docker compose -f $compose logs api --no-log-prefix 2>$null | Select-String 'Consultando BD' | Select-Object -Last 15 | ForEach-Object { $_.Line })

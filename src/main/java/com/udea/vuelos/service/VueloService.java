@@ -19,6 +19,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.text.Normalizer;
+import java.util.List;
 import java.util.Locale;
 
 @Service
@@ -49,12 +51,30 @@ public class VueloService {
         if (numeroVuelo != null) {
             pagina = vuelos.findByNumeroVueloIgnoreCase(numeroVuelo, pageable);
         } else if (aerolinea != null) {
-            pagina = vuelos.buscarPorAerolinea(aerolinea, pageable);
+            pagina = vuelos.buscarPorAerolineas(idsDeAerolinea(aerolinea), pageable);
         } else {
             pagina = vuelos.findAll(pageable);
         }
         return new PaginaVuelos(pagina.map(VueloDto::desde).getContent(),
                 pagina.getNumber(), pagina.getSize(), pagina.getTotalElements());
+    }
+
+    /**
+     * Ids de las aerolíneas cuyo nombre o código coincide con el texto, sin distinguir
+     * mayúsculas ni tildes ("Rapido Ochoa" encuentra "Rápido Ochoa"). Las aerolíneas son pocas.
+     */
+    private List<Long> idsDeAerolinea(String texto) {
+        String buscado = normalizar(texto);
+        List<Long> ids = aerolineas.findAll().stream()
+                .filter(a -> normalizar(a.getNombre()).equals(buscado) || normalizar(a.getCodigoIata()).equals(buscado))
+                .map(Aerolinea::getId)
+                .toList();
+        return ids.isEmpty() ? List.of(-1L) : ids;
+    }
+
+    private static String normalizar(String valor) {
+        String sinTildes = Normalizer.normalize(valor.trim(), Normalizer.Form.NFD).replaceAll("\\p{M}", "");
+        return sinTildes.replaceAll("\\s+", " ").toLowerCase(Locale.ROOT);
     }
 
     @Cacheable(cacheNames = "vuelo", key = "#id")
