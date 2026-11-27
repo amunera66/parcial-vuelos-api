@@ -1,0 +1,12 @@
+### 06 - get-version-2
+### GET http://localhost:8080/api/vuelos?numeroVuelo=LA4251
+### X-API-VERSION: 2
+
+HTTP/1.1 200 
+Content-Type: application/hal+json
+Transfer-Encoding: chunked
+Date: Fri, 27 Nov 2026 15:44:04 GMT
+
+{"_embedded":{"vuelos":[{"id":4,"numeroVuelo":"LA4251","aerolinea":{"id":2,"codigoIata":"LA","nombre":"LATAM","pais":"Chile"},"origen":"MDE","destino":"LIM","fechaHoraSalida":"2026-11-27T14:40:00","fechaHoraLlegada":"2026-11-27T17:55:00","duracionMinutos":195,"terminal":"T1","puertaEmbarque":"B5","estado":"RETRASADO","fechaCreacion":"2026-11-27T10:42:58.151774","_links":{"self":{"href":"http://localhost:8080/api/vuelos/4"},"aerolinea":{"href":"http://localhost:8080/api/aerolineas/2"},"vuelos":{"href":"http://localhost:8080/api/vuelos"}}}]},"_links":{"self":{"href":"http://localhost:8080/api/vuelos?numeroVuelo=LA4251&page=0&size=10&sort=fechaHoraSalida,asc"}},"page":{"size":10,"totalElements":1,"totalPages":1,"number":0}}
+
+### HTTP 200  (tiempo: 0.066918 s)

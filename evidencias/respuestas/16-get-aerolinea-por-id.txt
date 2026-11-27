@@ -1,0 +1,12 @@
+### 16 - get-aerolinea-por-id
+### GET http://localhost:8080/api/aerolineas/1
+### X-API-VERSION: 1
+
+HTTP/1.1 200 
+Content-Type: application/hal+json
+Transfer-Encoding: chunked
+Date: Fri, 27 Nov 2026 15:44:05 GMT
+
+{"id":1,"codigoIata":"AV","nombre":"Avianca","pais":"Colombia","_links":{"self":{"href":"http://localhost:8080/api/aerolineas/1"},"vuelos":{"href":"http://localhost:8080/api/vuelos?aerolinea=AV"},"aerolineas":{"href":"http://localhost:8080/api/aerolineas"}}}
+
+### HTTP 200  (tiempo: 0.043255 s)

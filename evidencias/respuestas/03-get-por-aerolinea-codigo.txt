@@ -1,0 +1,12 @@
+### 03 - get-por-aerolinea-codigo
+### GET http://localhost:8080/api/vuelos?aerolinea=P5
+### X-API-VERSION: 1
+
+HTTP/1.1 200 
+Content-Type: application/hal+json
+Transfer-Encoding: chunked
+Date: Fri, 27 Nov 2026 15:44:03 GMT
+
+{"_embedded":{"vuelos":[{"id":6,"numeroVuelo":"P57301","aerolinea":"P5","origen":"MDE","destino":"PTY","fechaHoraSalida":"2026-11-27T11:00:00","fechaHoraLlegada":"2026-11-27T12:45:00","terminal":"T1","puertaEmbarque":"C1","estado":"CANCELADO","_links":{"self":{"href":"http://localhost:8080/api/vuelos/6"},"aerolinea":{"href":"http://localhost:8080/api/aerolineas/3"},"vuelos":{"href":"http://localhost:8080/api/vuelos"}}},{"id":7,"numeroVuelo":"P57210","aerolinea":"P5","origen":"CUN","destino":"MDE","fechaHoraSalida":"2026-11-28T07:10:00","fechaHoraLlegada":"2026-11-28T10:25:00","terminal":"T1","puertaEmbarque":"C3","estado":"PROGRAMADO","_links":{"self":{"href":"http://localhost:8080/api/vuelos/7"},"aerolinea":{"href":"http://localhost:8080/api/aerolineas/3"},"vuelos":{"href":"http://localhost:8080/api/vuelos"}}}]},"_links":{"self":{"href":"http://localhost:8080/api/vuelos?aerolinea=P5&page=0&size=10&sort=fechaHoraSalida,asc"}},"page":{"size":10,"totalElements":2,"totalPages":1,"number":0}}
+
+### HTTP 200  (tiempo: 0.138721 s)

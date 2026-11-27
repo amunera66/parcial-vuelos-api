@@ -1,0 +1,12 @@
+### 15 - get-aerolineas-paginado
+### GET http://localhost:8080/api/aerolineas?page=0&size=2
+### X-API-VERSION: 1
+
+HTTP/1.1 200 
+Content-Type: application/hal+json
+Transfer-Encoding: chunked
+Date: Fri, 27 Nov 2026 15:44:05 GMT
+
+{"_embedded":{"aerolineas":[{"id":1,"codigoIata":"AV","nombre":"Avianca","pais":"Colombia","_links":{"self":{"href":"http://localhost:8080/api/aerolineas/1"},"vuelos":{"href":"http://localhost:8080/api/vuelos?aerolinea=AV"},"aerolineas":{"href":"http://localhost:8080/api/aerolineas"}}},{"id":2,"codigoIata":"LA","nombre":"LATAM","pais":"Chile","_links":{"self":{"href":"http://localhost:8080/api/aerolineas/2"},"vuelos":{"href":"http://localhost:8080/api/vuelos?aerolinea=LA"},"aerolineas":{"href":"http://localhost:8080/api/aerolineas"}}}]},"_links":{"first":{"href":"http://localhost:8080/api/aerolineas?page=0&size=2&sort=id,asc"},"self":{"href":"http://localhost:8080/api/aerolineas?page=0&size=2&sort=id,asc"},"next":{"href":"http://localhost:8080/api/aerolineas?page=1&size=2&sort=id,asc"},"last":{"href":"http://localhost:8080/api/aerolineas?page=1&size=2&sort=id,asc"}},"page":{"size":2,"totalElements":3,"totalPages":2,"number":0}}
+
+### HTTP 200  (tiempo: 0.076095 s)
